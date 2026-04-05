@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>John Craft | Home Lab Infrastructure</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #16181d;
+      --muted: #586070;
+      --line: #d9dee7;
+      --link: #0b57d0;
+      --soft: #f8f9fb;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.68;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 0 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 34px;
+    }
+
+    h1, h2, h3 {
+      margin-top: 0;
+      color: var(--text);
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 1.15rem;
+      margin-top: 30px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 10px 0;
+    }
+
+    ul {
+      margin: 10px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    a {
+      color: var(--link);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .lead, .box {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .small {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    pre {
+      background: #f1f3f6;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .card {
+        padding: 24px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <p><a href="index.html">← Back to main resume page</a></p>
+
+      <h1>Home Lab Infrastructure</h1>
+
+      <div class="lead">
+        <p>
+          This project is my hands-on Linux and systems administration lab. I use it to learn how services are deployed, connected, monitored, documented, troubleshot, and improved over time.
+        </p>
+      </div>
+
+      <h2>Project Overview</h2>
+      <p>
+        My lab is centered around <strong>Arcbox</strong>, a mini PC running Arch Linux that serves as the primary Docker host and internal service hub. A <strong>Raspberry Pi 3 B+</strong> handles DNS filtering and recursive DNS. A <strong>Raspberry Pi 5</strong> is used for network analysis and monitoring expansion. My <strong>MSI laptop</strong> is my daily driver and primary administration machine.
+      </p>
+
+      <h2>What I Am Learning</h2>
+      <ul>
+        <li>Linux administration</li>
+        <li>Docker and container management</li>
+        <li>Monitoring and logging</li>
+        <li>Reverse proxying and service publishing</li>
+        <li>Authentication and access control</li>
+        <li>Troubleshooting and technical documentation</li>
+      </ul>
+
+      <h2>Core Systems</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>Arcbox</h3>
+          <p><strong>Hardware:</strong> Mini PC</p>
+          <p><strong>Operating System:</strong> Arch Linux</p>
+          <p><strong>Role:</strong> Primary Docker host and internal service hub</p>
+          <p><strong>Purpose:</strong> Runs most lab services and provides the main platform for self-hosted infrastructure work</p>
+        </div>
+
+        <div class="box">
+          <h3>Raspberry Pi 3 B+</h3>
+          <p><strong>Operating System:</strong> Ubuntu Server</p>
+          <p><strong>Role:</strong> DNS and filtering appliance</p>
+          <p><strong>Purpose:</strong> Runs Pi-hole and Unbound for network-wide DNS filtering and recursive DNS</p>
+        </div>
+
+        <div class="box">
+          <h3>Raspberry Pi 5</h3>
+          <p><strong>Operating System:</strong> Debian</p>
+          <p><strong>Role:</strong> Network analysis and monitoring expansion node</p>
+          <p><strong>Purpose:</strong> Used for packet capture, observation, and future lab growth</p>
+        </div>
+
+        <div class="box">
+          <h3>MSI Laptop</h3>
+          <p><strong>Operating System:</strong> Pop!_OS</p>
+          <p><strong>Role:</strong> Daily driver and admin workstation</p>
+          <p><strong>Purpose:</strong> Used for documentation, browser access, SSH, and remote administration</p>
+        </div>
+      </div>
+
+      <h2>Network Layout</h2>
+      <pre>Internet
+   |
+Eero Pro 6E Router
+   |
+8-Port Unmanaged Switch
+   |
+   +-- Arcbox (Mini PC, Arch Linux)
+   |      |
+   |      +-- Docker Services
+   |      +-- Grafana
+   |      +-- Prometheus
+   |      +-- Loki / Promtail
+   |      +-- Portainer
+   |      +-- Nginx Proxy Manager
+   |      +-- Dozzle
+   |      +-- Uptime Kuma
+   |      +-- Vaultwarden
+   |      +-- Syncthing
+   |      +-- Authelia
+   |
+   +-- Raspberry Pi 3 B+ (Ubuntu Server)
+   |      |
+   |      +-- Pi-hole
+   |      +-- Unbound
+   |
+   +-- Raspberry Pi 5 (Debian)
+   |      |
+   |      +-- Packet capture / monitoring role
+   |
+   +-- MSI Laptop (Pop!_OS)
+          |
+          +-- SSH / admin / browser / management client</pre>
+
+      <h2>Service Stack</h2>
+      <div class="grid">
+        <div class="box">
+          <h3>Monitoring</h3>
+          <ul>
+            <li>Grafana</li>
+            <li>Prometheus</li>
+            <li>Node Exporter</li>
+            <li>cAdvisor</li>
+            <li>Uptime Kuma</li>
+            <li>Dozzle</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Logging</h3>
+          <ul>
+            <li>Loki</li>
+            <li>Promtail</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Access & Publishing</h3>
+          <ul>
+            <li>Nginx Proxy Manager</li>
+            <li>Authelia</li>
+          </ul>
+        </div>
+
+        <div class="box">
+          <h3>Utility Services</h3>
+          <ul>
+            <li>Vaultwarden</li>
+            <li>Syncthing</li>
+            <li>Portainer</li>
+            <li>Pi-hole</li>
+            <li>Unbound</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Internal Naming & Service Access</h2>
+      <p>
+        The lab uses the internal <strong>home.arpa</strong> domain for service naming behind the reverse proxy. This makes internal services easier to organize and access than relying on raw ports or memorized addresses.
+      </p>
+
+      <h2>Operational Flows</h2>
+      <div class="box">
+        <p><strong>Metrics path:</strong> Hosts and containers → Node Exporter / cAdvisor → Prometheus → Grafana</p>
+        <p><strong>Availability path:</strong> Services and URLs → Uptime Kuma → status checks and alerts</p>
+        <p><strong>Logs path:</strong> Containers and host logs → Promtail → Loki → Grafana</p>
+        <p><strong>Access path:</strong> Browser → Nginx Proxy Manager → optional Authelia authentication → internal service</p>
+        <p><strong>DNS path:</strong> Client device → Pi-hole → Unbound → upstream DNS resolution</p>
+      </div>
+
+      <h2>What This Project Demonstrates</h2>
+      <ul>
+        <li>Hands-on Linux administration across multiple systems</li>
+        <li>Containerized service deployment and maintenance</li>
+        <li>Monitoring, logging, and observability practice</li>
+        <li>Reverse proxy and internal DNS design</li>
+        <li>Authentication gateway and access-control concepts</li>
+        <li>Real troubleshooting, iteration, and documentation</li>
+        <li>Building and maintaining an evolving lab environment with practical goals</li>
+      </ul>
+
+      <h2>Selected Technologies</h2>
+      <ul>
+        <li><a href="https://github.com/grafana/grafana">Grafana</a></li>
+        <li><a href="https://github.com/prometheus/prometheus">Prometheus</a></li>
+        <li><a href="https://github.com/prometheus/node_exporter">Node Exporter</a></li>
+        <li><a href="https://github.com/google/cadvisor">cAdvisor</a></li>
+        <li><a href="https://github.com/amir20/dozzle">Dozzle</a></li>
+        <li><a href="https://github.com/grafana/loki">Loki</a></li>
+        <li><a href="https://github.com/dani-garcia/vaultwarden">Vaultwarden</a></li>
+        <li><a href="https://github.com/NginxProxyManager/nginx-proxy-manager">Nginx Proxy Manager</a></li>
+        <li><a href="https://github.com/portainer/portainer">Portainer</a></li>
+        <li><a href="https://github.com/louislam/uptime-kuma">Uptime Kuma</a></li>
+        <li><a href="https://github.com/syncthing/syncthing">Syncthing</a></li>
+        <li><a href="https://github.com/authelia/authelia">Authelia</a></li>
+        <li><a href="https://github.com/pi-hole/pi-hole">Pi-hole</a></li>
+        <li><a href="https://github.com/NLnetLabs/unbound">Unbound</a></li>
+      </ul>
+
+      <h2>Future Growth</h2>
+      <ul>
+        <li>Move from legacy log shipping toward a more current long-term solution</li>
+        <li>Create a clearer inventory of services, stack locations, and dependencies</li>
+        <li>Improve backup planning for important configurations and data</li>
+        <li>Continue refining observability, access control, and documentation</li>
+      </ul>
+
+      <p class="small">
+        This page is a public-facing summary of an evolving home lab project and will continue to grow as I add new projects, education, and certifications.
+      </p>
+    </div>
+  </div>
+</body>
+</html>
